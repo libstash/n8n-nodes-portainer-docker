@@ -1,0 +1,24 @@
+services:
+  n8n:
+    image: n8nio/n8n
+    user: 0:0
+    ports:
+      - 5678:5678
+    working_dir: /home/node/custom/n8n-nodes-portainer-docker
+    environment:
+      - NODE_ENV=development
+      - N8N_CUSTOM_EXTENSIONS=/home/node/custom/n8n-nodes-portainer-docker
+    volumes:
+      - .:/home/node/custom/n8n-nodes-portainer-docker
+    entrypoint: sh -c
+    command:
+      - |
+        # tail -f /dev/null
+        npm install
+        npm run dev
+  portainer:
+    image: portainer/portainer-ce:lts
+    ports:
+      - 9000:9000
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock

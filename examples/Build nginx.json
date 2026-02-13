@@ -1,0 +1,135 @@
+{
+  "name": "Build nginx",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "931f24c6-1bb7-4793-b5e3-56a3932ce083",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "endpointId": 3,
+        "resource": "Image",
+        "operation": "Image Build",
+        "t": "test",
+        "Dockerfile": "FROM nginx:alpine\n\nRUN date\n",
+        "requestOptions": {}
+      },
+      "type": "CUSTOM.docker",
+      "typeVersion": 1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "bf84646d-712b-47bc-a1bc-bef03d9c0b05",
+      "name": "Build an image",
+      "credentials": {
+        "portainerApi": {
+          "id": "rs32a2atylvuGIVr",
+          "name": "Portainer account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "endpointId": 3,
+        "resource": "Container",
+        "operation": "Container Create",
+        "Body": "{\n  \"Image\": \"test\"\n}",
+        "requestOptions": {}
+      },
+      "type": "CUSTOM.docker",
+      "typeVersion": 1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "cec3f37a-9a4f-4fe4-acdd-feb041634407",
+      "name": "Create a container",
+      "credentials": {
+        "portainerApi": {
+          "id": "rs32a2atylvuGIVr",
+          "name": "Portainer account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "endpointId": 3,
+        "resource": "Container",
+        "operation": "Container Start",
+        "id": "={{ $json.Id }}",
+        "requestOptions": {}
+      },
+      "type": "CUSTOM.docker",
+      "typeVersion": 1,
+      "position": [
+        672,
+        0
+      ],
+      "id": "cf22e3dc-7e39-4557-8dfe-123924e5886f",
+      "name": "Start a container",
+      "credentials": {
+        "portainerApi": {
+          "id": "rs32a2atylvuGIVr",
+          "name": "Portainer account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Build an image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build an image": {
+      "main": [
+        [
+          {
+            "node": "Create a container",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a container": {
+      "main": [
+        [
+          {
+            "node": "Start a container",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "b53c4c00-8d7f-4194-b4cb-e641e05a5c9c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "38d1befc8f91cd68c1a11b052a7bbeda0ea4e90abe1c917d52d3a3aff37e6f54"
+  },
+  "id": "PKXMq2LFHwycMsSb",
+  "tags": []
+}

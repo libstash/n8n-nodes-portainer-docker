@@ -1,0 +1,135 @@
+{
+  "name": "Docker counter",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        528,
+        -256
+      ],
+      "id": "02b9e5b2-e29a-4af3-be9b-ff553ad3bdf7",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "endpointId": 3,
+        "resource": "Container",
+        "operation": "Container Create",
+        "Body": "{\n  \"Image\": \"alpine\",\n  \"Cmd\": [\n    \"sh\",\n    \"-c\",\n    \"i=1; while [ $i -le 100 ]; do echo \\\"$i\\\"; sleep 1; i=$((i+1)); done\"\n  ],\n  \"HostConfig\": { \"AutoRemove\": true }\n}\n",
+        "requestOptions": {}
+      },
+      "type": "CUSTOM.docker",
+      "typeVersion": 1,
+      "position": [
+        960,
+        -256
+      ],
+      "id": "878114e6-21ce-47af-bbd3-cfc2219cd323",
+      "name": "Create a container",
+      "credentials": {
+        "portainerApi": {
+          "id": "rs32a2atylvuGIVr",
+          "name": "Portainer account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "endpointId": 3,
+        "resource": "Container",
+        "operation": "Container Start",
+        "id": "={{ $json.Id }}",
+        "requestOptions": {}
+      },
+      "type": "CUSTOM.docker",
+      "typeVersion": 1,
+      "position": [
+        1184,
+        -256
+      ],
+      "id": "9a879575-9486-4b54-84cb-c97df0f417bf",
+      "name": "Start a container",
+      "credentials": {
+        "portainerApi": {
+          "id": "rs32a2atylvuGIVr",
+          "name": "Portainer account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "endpointId": 3,
+        "resource": "Image",
+        "operation": "Image Create",
+        "fromImage": "alpine",
+        "tag": "latest",
+        "requestOptions": {}
+      },
+      "type": "CUSTOM.docker",
+      "typeVersion": 1,
+      "position": [
+        736,
+        -256
+      ],
+      "id": "ba31dc23-100e-4f8e-a701-da01e97fd0a6",
+      "name": "Create an image",
+      "credentials": {
+        "portainerApi": {
+          "id": "rs32a2atylvuGIVr",
+          "name": "Portainer account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Create an image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a container": {
+      "main": [
+        [
+          {
+            "node": "Start a container",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an image": {
+      "main": [
+        [
+          {
+            "node": "Create a container",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "23f67ecb-5635-44cb-9738-ba8ca2c5ae5a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "38d1befc8f91cd68c1a11b052a7bbeda0ea4e90abe1c917d52d3a3aff37e6f54"
+  },
+  "id": "avnSe16HqTVlIJka",
+  "tags": []
+}

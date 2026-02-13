@@ -1,0 +1,64 @@
+{
+	"name": "@libstash/n8n-nodes-portainer-docker",
+	"version": "0.1.0",
+	"description": "n8n nodes for Portainer and Docker API (through Portainer).",
+	"license": "MIT",
+	"homepage": "https://github.com/libstash/n8n-nodes-portainer-docker",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n-nodes-portainer-docker",
+		"n8n-nodes",
+		"n8n-nodes-docker",
+		"n8n-nodes-portainer",
+		"docker",
+		"portainer"
+	],
+	"author": {
+		"name": "konstantin (https://github.com/kf5v)"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/libstash/n8n-nodes-portainer-docker.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease",
+		"openapi:download:docker": "swagger2openapi https://raw.githubusercontent.com/moby/moby/refs/heads/master/api/swagger.yaml --outfile nodes/Docker/openapi.json",
+		"openapi:download:portainer": "swagger2openapi https://api.swaggerhub.com/apis/portainer/portainer-ce/2.33.7 --outfile nodes/Portainer/openapi.json"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": false,
+		"credentials": [
+			"dist/credentials/PortainerApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Docker/Docker.node.js",
+			"dist/nodes/Portainer/Portainer.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"@types/tar-stream": "^3.1.4",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "^19.0.4",
+		"swagger2openapi": "^7.0.8",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	},
+	"dependencies": {
+		"@devlikeapro/n8n-openapi-node": "^0.1.4",
+		"tar-stream": "^3.1.7"
+	}
+}
