@@ -22,3 +22,13 @@ services:
       - 9000:9000
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
+  release:
+    build: .docker/release
+    user: 0:0
+    working_dir: /root/package
+    volumes:
+      - .:/root/package
+    environment:
+      - NPM_TOKEN=${NPM_TOKEN}
+      - SSH_PRIVATE_KEY=${SSH_PRIVATE_KEY}
+    command: sh -c "tail -f /dev/null"
