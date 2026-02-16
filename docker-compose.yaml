@@ -31,14 +31,4 @@ services:
     environment:
       - NPM_TOKEN=${NPM_TOKEN}
       - SSH_PRIVATE_KEY=${SSH_PRIVATE_KEY}
-    entrypoint: sh -c
-    command:
-      - |
-        # eval "$(ssh-agent -s)"
-
-        install -m 700 -d ~/.ssh
-        printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
-        chmod 600 ~/.ssh/id_ed25519
-        # ssh-add ~/.ssh/id_ed25519
-
-        tail -f /dev/null
+    command: sh -c "tail -f /dev/null"
