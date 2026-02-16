@@ -1,6 +1,6 @@
 {
 	"name": "@libstash/n8n-nodes-portainer-docker",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n nodes for Portainer and Docker API (through Portainer).",
 	"license": "MIT",
 	"homepage": "https://github.com/libstash/n8n-nodes-portainer-docker",
@@ -26,8 +26,7 @@
 		"dev": "n8n-node dev",
 		"lint": "n8n-node lint",
 		"lint:fix": "n8n-node lint --fix",
-		"release": "n8n-node release",
-		"prepublishOnly": "n8n-node prerelease",
+		"publish": "npm publish --access public",
 		"openapi:download:docker": "swagger2openapi https://raw.githubusercontent.com/moby/moby/refs/heads/master/api/swagger.yaml --outfile nodes/Docker/openapi.json",
 		"openapi:download:portainer": "swagger2openapi https://api.swaggerhub.com/apis/portainer/portainer-ce/2.33.7 --outfile nodes/Portainer/openapi.json"
 	},

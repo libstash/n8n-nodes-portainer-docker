@@ -29,6 +29,5 @@ services:
     volumes:
       - .:/root/package
     environment:
-      - NPM_TOKEN=${NPM_TOKEN}
       - SSH_PRIVATE_KEY=${SSH_PRIVATE_KEY}
     command: sh -c "tail -f /dev/null"
