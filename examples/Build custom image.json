@@ -1,0 +1,147 @@
+{
+  "name": "Build custom image",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "aa4a161c-a187-4234-a07e-29b80ab3f066",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "endpointId": 4,
+        "resource": "Image",
+        "operation": "Image Build",
+        "t": "test",
+        "Dockerfile": "FROM nginx:alpine\n\nRUN date\n",
+        "requestOptions": {}
+      },
+      "type": "@libstash/n8n-nodes-portainer-docker.docker",
+      "typeVersion": 1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "fe28517c-0901-4767-9503-7628c1d23359",
+      "name": "Build an image",
+      "credentials": {
+        "portainerApi": {
+          "id": "KMiZI68wEVHM7ZyW",
+          "name": "Portainer account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "endpointId": 4,
+        "resource": "Container",
+        "operation": "Container Create",
+        "Body": "{\n  \"Image\": \"test\"\n}",
+        "requestOptions": {}
+      },
+      "type": "@libstash/n8n-nodes-portainer-docker.docker",
+      "typeVersion": 1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "4b964756-88b2-427b-8272-c905941310d0",
+      "name": "Create a container",
+      "credentials": {
+        "portainerApi": {
+          "id": "KMiZI68wEVHM7ZyW",
+          "name": "Portainer account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "endpointId": 4,
+        "resource": "Container",
+        "operation": "Container Start",
+        "id": "={{ $json.Id }}",
+        "requestOptions": {}
+      },
+      "type": "@libstash/n8n-nodes-portainer-docker.docker",
+      "typeVersion": 1,
+      "position": [
+        624,
+        0
+      ],
+      "id": "ea9134fa-987b-48e3-8dd5-844ccfaa500d",
+      "name": "Start a container",
+      "credentials": {
+        "portainerApi": {
+          "id": "KMiZI68wEVHM7ZyW",
+          "name": "Portainer account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Build an image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build an image": {
+      "main": [
+        [
+          {
+            "node": "Create a container",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a container": {
+      "main": [
+        [
+          {
+            "node": "Start a container",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "a5aeb949-fbd0-4432-909f-dd821ccf92ab",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f5f445528f4a0134354c891fbd95fd0734d25cb2c9206c4684545ae49b14d29b"
+  },
+  "id": "BVJN5FK-L3fWh5JR5gMhS",
+  "tags": [
+    {
+      "updatedAt": "2026-02-16T20:40:17.681Z",
+      "createdAt": "2026-02-16T20:40:17.681Z",
+      "id": "YK5FmsldEXbY3smF",
+      "name": "docker"
+    },
+    {
+      "updatedAt": "2026-02-16T20:40:11.853Z",
+      "createdAt": "2026-02-16T20:40:11.853Z",
+      "id": "Z7RzkymBxZtSjVNK",
+      "name": "test"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "name": "Build nginx",
+  "name": "Alpine counter",
   "nodes": [
     {
       "parameters": {},
@@ -9,75 +9,75 @@
         0,
         0
       ],
-      "id": "931f24c6-1bb7-4793-b5e3-56a3932ce083",
+      "id": "89d03310-73b1-4846-95cc-92a9594c704f",
       "name": "When clicking ‘Execute workflow’"
     },
     {
       "parameters": {
-        "endpointId": 3,
-        "resource": "Image",
-        "operation": "Image Build",
-        "t": "test",
-        "Dockerfile": "FROM nginx:alpine\n\nRUN date\n",
-        "requestOptions": {}
-      },
-      "type": "CUSTOM.docker",
-      "typeVersion": 1,
-      "position": [
-        224,
-        0
-      ],
-      "id": "bf84646d-712b-47bc-a1bc-bef03d9c0b05",
-      "name": "Build an image",
-      "credentials": {
-        "portainerApi": {
-          "id": "rs32a2atylvuGIVr",
-          "name": "Portainer account"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "endpointId": 3,
+        "endpointId": 4,
         "resource": "Container",
         "operation": "Container Create",
-        "Body": "{\n  \"Image\": \"test\"\n}",
+        "Body": "{\n  \"Image\": \"alpine\",\n  \"Cmd\": [\n    \"sh\",\n    \"-c\",\n    \"i=1; while [ $i -le 100 ]; do echo \\\"$i\\\"; sleep 1; i=$((i+1)); done\"\n  ],\n  \"HostConfig\": { \"AutoRemove\": true }\n}",
         "requestOptions": {}
       },
-      "type": "CUSTOM.docker",
+      "type": "@libstash/n8n-nodes-portainer-docker.docker",
       "typeVersion": 1,
       "position": [
-        448,
+        432,
         0
       ],
-      "id": "cec3f37a-9a4f-4fe4-acdd-feb041634407",
+      "id": "946685e0-7b17-4934-82ad-9d4fb0825bc7",
       "name": "Create a container",
       "credentials": {
         "portainerApi": {
-          "id": "rs32a2atylvuGIVr",
+          "id": "KMiZI68wEVHM7ZyW",
           "name": "Portainer account"
         }
       }
     },
     {
       "parameters": {
-        "endpointId": 3,
+        "endpointId": 4,
+        "resource": "Image",
+        "operation": "Image Create",
+        "fromImage": "alpine",
+        "tag": "latest",
+        "requestOptions": {}
+      },
+      "type": "@libstash/n8n-nodes-portainer-docker.docker",
+      "typeVersion": 1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "6951f988-301f-4a81-b505-242e0d72c522",
+      "name": "Create an image",
+      "credentials": {
+        "portainerApi": {
+          "id": "KMiZI68wEVHM7ZyW",
+          "name": "Portainer account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "endpointId": 4,
         "resource": "Container",
         "operation": "Container Start",
         "id": "={{ $json.Id }}",
         "requestOptions": {}
       },
-      "type": "CUSTOM.docker",
+      "type": "@libstash/n8n-nodes-portainer-docker.docker",
       "typeVersion": 1,
       "position": [
-        672,
+        640,
         0
       ],
-      "id": "cf22e3dc-7e39-4557-8dfe-123924e5886f",
+      "id": "e07c062a-f3a2-4e05-ae20-b1f0bf047b1f",
       "name": "Start a container",
       "credentials": {
         "portainerApi": {
-          "id": "rs32a2atylvuGIVr",
+          "id": "KMiZI68wEVHM7ZyW",
           "name": "Portainer account"
         }
       }
@@ -89,14 +89,14 @@
       "main": [
         [
           {
-            "node": "Build an image",
+            "node": "Create an image",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Build an image": {
+    "Create an image": {
       "main": [
         [
           {
@@ -122,14 +122,13 @@
   "active": false,
   "settings": {
     "executionOrder": "v1",
-    "binaryMode": "separate",
     "availableInMCP": false
   },
-  "versionId": "b53c4c00-8d7f-4194-b4cb-e641e05a5c9c",
+  "versionId": "0a2568a2-1f5d-4056-b480-7e66ca6289b2",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "38d1befc8f91cd68c1a11b052a7bbeda0ea4e90abe1c917d52d3a3aff37e6f54"
+    "instanceId": "f5f445528f4a0134354c891fbd95fd0734d25cb2c9206c4684545ae49b14d29b"
   },
-  "id": "PKXMq2LFHwycMsSb",
+  "id": "FQcAV6cHXergXG5RWRfus",
   "tags": []
 }
