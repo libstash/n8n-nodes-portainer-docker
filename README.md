@@ -37,12 +37,12 @@ You can import these test workflows directly into n8n by selecting `Import from 
 
 ### Alpine counter: 
 ```
-https://raw.githubusercontent.com/libstash/n8n-nodes-portainer-docker/refs/heads/main/examples/Alpine%20counter.json
+https://raw.githubusercontent.com/libstash/n8n-nodes-portainer-docker/refs/heads/main/examples/alpine_counter.json
 ```
 
 ### Build custom image: 
 ```
-https://raw.githubusercontent.com/libstash/n8n-nodes-portainer-docker/refs/heads/main/examples/Build%20custom%20image.json
+https://raw.githubusercontent.com/libstash/n8n-nodes-portainer-docker/refs/heads/main/examples/build_custom_image.json
 ```
 
 ## Compatibility
