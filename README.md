@@ -6,6 +6,7 @@ This is an n8n community node. It lets you use Portainer and Docker API (through
 
 [Installation](#installation)
 [Credentials](#credentials)
+[Examples](#examples)
 [Compatibility](#compatibility)
 [Operations](#operations)
 [Resources](#resources)
@@ -17,16 +18,32 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 
 ## Credentials
 
-You need access token from your Portainer instance to use this node.
+To connect n8n to Portainer, you will need an __Access Token__.
 
 ### Access token
 
-1. Open your Portainer account [My account](http://localhost:9000/#!/account).
-2. Scroll to "Access tokens".
-3. And "+ Add access token"
-4. Create token and copy it.
+1. Log in to your Portainer instance (e.g., [http://localhost:9000](http://localhost:9000)).
+2. Navigate to [My account](http://localhost:9000/#!/account).
+2. Scroll down to the `Access tokens` section.
+3. Click `+ Add access token`, give it a name (e.g., "n8n-integration"), and copy the generated key.
+
+Ensure your Portainer URL is accessible from your n8n instance.
 
 Refer to [Creating an access token](https://docs.portainer.io/api/access#creating-an-access-token) for more information.
+
+## Examples
+
+You can import these test workflows directly into n8n by selecting `Import from URL...` in the workflow editor.
+
+### Alpine counter: 
+```
+https://raw.githubusercontent.com/libstash/n8n-nodes-portainer-docker/refs/heads/main/examples/alpine_counter.json
+```
+
+### Build custom image: 
+```
+https://raw.githubusercontent.com/libstash/n8n-nodes-portainer-docker/refs/heads/main/examples/build_custom_image.json
+```
 
 ## Compatibility
 
@@ -37,8 +54,8 @@ Compatible with n8n@1.60.0 or later
 <details>
   <summary>Docker operations</summary>
 
-- ✅List containers
-- ✅Create a container
+- ✅ List containers
+- ✅ Create a container
 - Inspect a container
 - List processes running inside a container
 - Get container logs
@@ -46,7 +63,7 @@ Compatible with n8n@1.60.0 or later
 - Export a container
 - Get container stats based on resource usage
 - Resize a container TTY
-- Start a container
+- ✅ Start a container
 - Stop a container
 - Restart a container
 - Kill a container
@@ -63,9 +80,9 @@ Compatible with n8n@1.60.0 or later
 - Extract an archive of files or folders to a directory in a container
 - Delete stopped containers
 - List Images
-- Build an image
+- ✅ Build an image _(added `Dockerfile` field)_
 - Delete builder cache
-- Create an image
+- ✅ Create an image
 - Inspect an image
 - Get the history of an image
 - Push an image
